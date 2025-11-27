@@ -1,0 +1,18 @@
+# Fichiers Python
+*.pyc
+__pycache__/
+*.log
+
+# Volumes Docker (données Odoo et PostgreSQL)
+odoo-data/
+pg-data/
+
+# Dossiers d'IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Archives
+*.zip
+*.tar
+*.tar.gz

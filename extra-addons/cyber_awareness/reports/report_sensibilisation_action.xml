@@ -1,0 +1,11 @@
+<!-- cyber_awareness/reports/report_sensibilisation_action.xml -->
+<odoo>
+  <report
+    id="action_report_cyber_sensibilisation"
+    model="cyber.session"
+    string="Rapport sensibilisation"
+    report_type="qweb-pdf"
+    name="cyber_awareness.report_cyber_sensibilisation"
+    file="cyber_awareness.report_cyber_sensibilisation"
+  />
+</odoo>

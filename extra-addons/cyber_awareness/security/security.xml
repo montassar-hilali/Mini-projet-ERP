@@ -1,0 +1,12 @@
+<!-- cyber_awareness/security/security.xml -->
+<odoo>
+  <record id="group_cyber_manager" model="res.groups">
+    <field name="name">Cyber Awareness / Manager</field>
+    <field name="category_id" ref="base.module_category_hidden"/>
+  </record>
+
+  <record id="group_cyber_formateur" model="res.groups">
+    <field name="name">Cyber Awareness / Formateur</field>
+    <field name="category_id" ref="base.module_category_hidden"/>
+  </record>
+</odoo>

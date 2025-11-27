@@ -1,0 +1,67 @@
+<!-- cyber_awareness/views/menus_actions.xml -->
+<odoo>
+
+  <!-- Actions -->
+  <record id="action_cyber_session" model="ir.actions.act_window">
+    <field name="name">Sessions</field>
+    <field name="res_model">cyber.session</field>
+    <field name="view_mode">tree,form</field>
+    <field name="target">current</field>
+  </record>
+
+  <record id="action_cyber_trainer" model="ir.actions.act_window">
+    <field name="name">Formateurs</field>
+    <field name="res_model">cyber.trainer</field>
+    <field name="view_mode">tree,form</field>
+    <field name="target">current</field>
+  </record>
+
+  <record id="action_cyber_material" model="ir.actions.act_window">
+    <field name="name">Matériels</field>
+    <field name="res_model">cyber.material</field>
+    <field name="view_mode">tree,form</field>
+    <field name="target">current</field>
+  </record>
+
+  <!-- ================= MENUS ================= -->
+
+  <!-- Racine : visible par Manager & Formateur -->
+  <menuitem id="menu_cyber_root"
+            name="Cyber Awareness"
+            sequence="10"
+            groups="cyber_awareness.group_cyber_formateur,cyber_awareness.group_cyber_manager"/>
+
+  <!-- Opérations : visible seulement par Manager -->
+  <menuitem id="menu_cyber_operations"
+            name="Opérations"
+            parent="menu_cyber_root"
+            groups="cyber_awareness.group_cyber_manager"/>
+
+  <!-- Sous-menu Sessions : visible par Formateur + Manager -->
+  <menuitem id="menu_cyber_sessions"
+            name="Sessions"
+            parent="menu_cyber_operations"
+            action="action_cyber_session"
+            groups="cyber_awareness.group_cyber_formateur,cyber_awareness.group_cyber_manager"/>
+
+  <!-- Référentiel : visible seulement par Manager -->
+  <menuitem id="menu_cyber_reference"
+            name="Référentiel"
+            parent="menu_cyber_root"
+            groups="cyber_awareness.group_cyber_manager"/>
+
+  <!-- Formateurs (Manager uniquement) -->
+  <menuitem id="menu_cyber_trainers"
+            name="Formateurs"
+            parent="menu_cyber_reference"
+            action="action_cyber_trainer"
+            groups="cyber_awareness.group_cyber_manager"/>
+
+  <!-- Matériels (Manager uniquement) -->
+  <menuitem id="menu_cyber_materials"
+            name="Matériels"
+            parent="menu_cyber_reference"
+            action="action_cyber_material"
+            groups="cyber_awareness.group_cyber_manager"/>
+
+</odoo>

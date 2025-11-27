@@ -1,0 +1,60 @@
+<!-- cyber_awareness/views/session_views.xml -->
+<odoo>
+  <record id="view_cyber_session_tree" model="ir.ui.view">
+    <field name="name">cyber.session.tree</field>
+    <field name="model">cyber.session</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+        <field name="partner_id"/>
+        <field name="date"/>
+        <field name="trainer_id"/>
+        <field name="state"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_cyber_session_form" model="ir.ui.view">
+    <field name="name">cyber.session.form</field>
+    <field name="model">cyber.session</field>
+    <field name="arch" type="xml">
+      <form string="Session de sensibilisation">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="partner_id"/>
+            <field name="date"/>
+            <field name="duration"/>
+            <field name="state" readonly="1"/>
+          </group>
+          <group>
+            <field name="trainer_id"/>
+            <field name="participant_ids" widget="many2many_tags"/>
+            <field name="material_ids" widget="many2many_tags"/>
+          </group>
+
+          <notebook>
+            <page string="Feedback">
+              <field name="feedback"/>
+              <field name="maturity_level"/>
+            </page>
+            <page string="Achats">
+              <field name="purchase_request_ids" readonly="1"/>
+            </page>
+            <page string="Notes">
+              <field name="notes" widget="html"/>
+            </page>
+          </notebook>
+
+          <footer>
+            <button name="action_planifier" type="object" string="Planifier" class="btn-primary"/>
+            <button name="action_confirm" type="object" string="Confirmer"/>
+            <button name="action_done" type="object" string="Marquer réalisé"/>
+            <button name="action_request_material" type="object" string="Demander matériel"/>
+            <button name="action_cancel" type="object" string="Annuler" class="btn-secondary"/>
+          </footer>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

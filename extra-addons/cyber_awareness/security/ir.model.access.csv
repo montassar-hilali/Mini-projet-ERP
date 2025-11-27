@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+# === Sessions ===
+access_cyber_session_formateur,access_cyber_session_formateur,model_cyber_session,cyber_awareness.group_cyber_formateur,1,0,0,0
+access_cyber_session_manager,access_cyber_session_manager,model_cyber_session,cyber_awareness.group_cyber_manager,1,1,1,1
+
+# === Trainers ===
+access_cyber_trainer_manager,access_cyber_trainer_manager,model_cyber_trainer,cyber_awareness.group_cyber_manager,1,1,1,1
+
+# === Participants ===
+access_cyber_participant_manager,access_cyber_participant_manager,model_cyber_participant,cyber_awareness.group_cyber_manager,1,1,1,1
+
+# === Materials  ===
+access_cyber_material_manager,access_cyber_material_manager,model_cyber_material,cyber_awareness.group_cyber_manager,1,1,1,1

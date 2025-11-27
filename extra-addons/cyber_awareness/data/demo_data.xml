@@ -1,0 +1,50 @@
+<odoo>
+  <!-- Create a demo partner instead of referencing a non-existent one -->
+  <record id="demo_partner_1" model="res.partner">
+    <field name="name">Client X Corporation</field>
+    <field name="company_type">company</field>
+  </record>
+
+  <record id="trainer_1" model="cyber.trainer">
+    <field name="name">Ali Ben Formateur</field>
+    <field name="skills">Sensibilisation, phishing, mots de passe</field>
+  </record>
+
+  <record id="material_guide" model="cyber.material">
+    <field name="name">Guide Sensibilisation PDF</field>
+    <field name="type">doc</field>
+    <field name="qty">10</field>
+  </record>
+
+  <record id="material_kit" model="cyber.material">
+    <field name="name">Kit atelier pratique</field>
+    <field name="type">kit</field>
+    <field name="qty">3</field>
+  </record>
+
+  <!-- Create demo participants -->
+  <record id="participant_demo_1" model="cyber.participant">
+    <field name="name">Jean Dupont</field>
+    <field name="presence">True</field>
+    <field name="score">85.0</field>
+  </record>
+
+  <record id="participant_demo_2" model="cyber.participant">
+    <field name="name">Marie Martin</field>
+    <field name="presence">True</field>
+    <field name="score">92.0</field>
+  </record>
+
+  <!-- Exemple de session démo -->
+  <record id="session_demo" model="cyber.session">
+    <field name="name">Session Démo - Client X</field>
+    <field name="partner_id" ref="demo_partner_1"/>
+    <field name="date">2025-12-01 09:00:00</field>
+    <field name="duration">2.0</field>
+    <field name="trainer_id" ref="trainer_1"/>
+    <field name="material_ids" eval="[(4, ref('material_guide')), (4, ref('material_kit'))]"/>
+    <field name="participant_ids" eval="[(4, ref('participant_demo_1')), (4, ref('participant_demo_2'))]"/>
+    <field name="feedback">Excellente participation, points à travailler : gestion des mots de passe.</field>
+    <field name="maturity_level">medium</field>
+  </record>
+</odoo>

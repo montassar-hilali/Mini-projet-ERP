@@ -1,0 +1,55 @@
+<!-- cyber_awareness/reports/report_sensibilisation_templates.xml -->
+<odoo>
+  <template id="report_cyber_sensibilisation">
+    <!-- Conteneur standard pour les rapports PDF -->
+    <t t-call="web.html_container">
+      <!-- Une page par enregistrement -->
+      <t t-foreach="docs" t-as="o">
+        <!-- Layout standard : en-tête, pied de page, balise <main>, etc. -->
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2>
+              Rapport de sensibilisation -
+              <span t-esc="o.name or ''"/>
+            </h2>
+
+            <p><strong>Client :</strong> <t t-esc="o.partner_id.name"/></p>
+            <p><strong>Date :</strong> <t t-esc="o.date"/></p>
+            <p><strong>Formateur :</strong> <t t-esc="o.trainer_id.name"/></p>
+
+            <h3>Participants</h3>
+            <ul>
+              <t t-foreach="o.participant_ids" t-as="p">
+                <li>
+                  <t t-esc="p.name"/>
+                  – Présent :
+                  <t t-esc="p.presence"/>
+                  – Score :
+                  <t t-esc="p.score"/>
+                </li>
+              </t>
+            </ul>
+
+            <h3>Matériels utilisés</h3>
+            <ul>
+              <t t-foreach="o.material_ids" t-as="m">
+                <li>
+                  <t t-esc="m.name"/> (<t t-esc="m.type"/>)
+                </li>
+              </t>
+            </ul>
+
+            <h3>Feedback</h3>
+            <p><t t-esc="o.feedback"/></p>
+
+            <h3>Niveau de maturité</h3>
+            <p><t t-esc="o.maturity_level"/></p>
+
+            <!-- Saut de page pour le prochain enregistrement -->
+            <div class="page_break"/>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

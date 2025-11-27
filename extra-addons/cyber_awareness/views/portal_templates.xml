@@ -1,0 +1,49 @@
+<!-- cyber_awareness/views/portal_templates.xml -->
+<odoo>
+    <template id="portal_my_home_custom" inherit_id="portal.portal_my_home" name="Cyber Sessions List on Portal">
+        <xpath expr="//div[@id='wrap']" position="inside">
+
+            <div class="container mt-4">
+                <h2>📌 Mes sessions Cyber Awareness</h2>
+                <t t-set="sessions" t-value="request.env['cyber.session'].sudo().search([])"/>
+
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Client</th>
+                            <th>Date & Heure</th>
+                            <th>Formateur</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-if="sessions">
+                            <t t-foreach="sessions" t-as="sess">
+                                <tr>
+                                    <td><t t-esc="sess.name"/></td>
+                                    <td><t t-esc="sess.client_id.name"/></td>
+                                    <td><t t-esc="sess.date"/></td>
+                                    <td><t t-esc="sess.trainer_id.name"/></td>
+                                    <td><t t-esc="sess.state"/></td>
+                                </tr>
+                            </t>
+                        </t>
+                        <t t-if="not sessions">
+                            <tr><td colspan="5">Aucune session trouvée.</td></tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+
+        </xpath>
+    </template>
+
+    <!-- ❌ Masquer les blocs ventes et factures -->
+    <template id="portal_hide_sales" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[contains(@class,'o_portal_doc')]//div" position="replace">
+            <!-- Remplacer par rien ▼ -->
+        </xpath>
+    </template>
+
+</odoo>
